@@ -22,7 +22,7 @@ export interface RouteSeo {
   keywords: string;
 }
 
-export const SITE_URL = 'https://www.vibinchander.com';
+export const SITE_URL = 'https://vibinguevara.com';
 export const OG_IMAGE_URL = `${SITE_URL}/og-cover.png`;
 
 export const SAME_AS_LINKS = [

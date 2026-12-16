@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://www.vibinchander.com/sitemap.xml
+Sitemap: https://vibinguevara.com/sitemap.xml
