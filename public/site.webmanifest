@@ -1,0 +1,26 @@
+{
+  "name": "Vibinchandar Venkatasubramanian (Vibin Guevara) — Portfolio",
+  "short_name": "Vibin Guevara",
+  "description": "Healthcare Interoperability & Integration Architect (HL7v2, FHIR, CCDA, Mirth Connect, AWS) & Founder of Temple Tracker.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#fff8e7",
+  "theme_color": "#ffe600",
+  "icons": [
+    {
+      "src": "/favicon-32x32.png",
+      "sizes": "32x32",
+      "type": "image/png"
+    },
+    {
+      "src": "/apple-touch-icon.png",
+      "sizes": "180x180",
+      "type": "image/png"
+    },
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    }
+  ]
+}

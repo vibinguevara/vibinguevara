@@ -1,0 +1,2 @@
+# Proper HTTP 404 for unknown routes on Netlify / Cloudflare Pages
+/*  /404.html  404
