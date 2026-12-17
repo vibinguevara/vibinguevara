@@ -6,7 +6,7 @@
   <h1>⚡ VIBINCHANDAR VENKATASUBRAMANIAN <br/><sub>a.k.a. <strong>Vibin Guevara</strong> • Healthcare Interoperability &amp; Integration Architect</sub></h1>
 
   <p>
-    <strong>10+ Years</strong> untangling global healthcare interoperability across <strong>Ireland, UK, Australia &amp; the US</strong> — turning legacy HL7v2 pipes, FHIR R4 bundles, and stubborn hospital EHRs into real-time clinical data.
+    <strong>10+ Years</strong> untangling global healthcare interoperability across <strong>Ireland, UK, Australia &amp; the US</strong> by turning legacy HL7v2 pipes, FHIR R4 bundles, and stubborn hospital EHRs into real-time clinical data.
   </p>
 
   <p>
@@ -27,7 +27,7 @@
 
 - **Integration Engines:** Mirth Connect (`v2.8` → `v4.5.2`), Open Integration Engine, BridgeLink, Qvera, HAPI FHIR Server, N8N
 - **Clinical Standards:** `HL7v2.x` (`ORM`, `ORU`, `ADT`, `SIU`), `FHIR` (`DSTU2`, `R3`, `R4` — 25+ resources & G10 FHIR Server), `CCDA` (`H1B1`, `G9`, CDAPI, MDHT), `QRDA 1 & 3` (93 measures), `EDI X12` (`834`, `835`, `837`, `270`, `271`)
-- **EHRs & National Networks Conquered:** EPIC • Cerner • EMIS (Optum) • SystmOne • Meditech • Allscripts • iPMS • ARIA • Lorenzo • IMS Maxims • TrakCare • RIO • Ireland National Shared Care Record • Healthlink (IE) • Synertec (UK) • Medical Objects / Referral Net / Bingfax / Send Safely / STS (AU)
+- **EHRs & National Networks Conquered:** EPIC • Cerner • EMIS (Optum) • SystmOne • Meditech • Allscripts • iPMS • ARIA • Lorenzo • TrakCare • Irish Healthcare • UK Healthcare • AU Healthcare
 - **Backend, Cloud & Web:** Core Java • Spring Boot / JPA • PostgreSQL • MySQL • MSSQL • AWS (`RDS`, `VPN`, `EKS`, `EC2`, `Lambda`) • Angular 11 & AngularJS
 
 <p align="center">
@@ -47,7 +47,7 @@
 | Year | Milestone |
 | :--- | :--- |
 | **2026** | **US ONC G10, G9 & H1B1 Certified** (May 12, 2026) — Engineered EHR certification capabilities for **Medical Office Force** with **Leidos** as testing partner. |
-| **2022 – Present** | **Integration Engineer @ T-Pro (EMEA & APAC)** — End-to-end Ambient AI Scribe integrations across 12+ EHRs in Ireland, UK & Australia, including **Ireland's National Shared Care Record** and Cork Region AI analytics (**imbMedical Luna**). |
+| **2022 – Present** | **Integration Engineer @ T-Pro (EMEA & APAC)** — End-to-end Ambient AI Scribe integrations across 12+ EHRs in Ireland, UK & Australia
 | **2020 – 2021** | **Technical Lead @ HCL Technologies** — Built CARDIO medical device licensing platform (**Biosense Webster**) and HAPI HL7 IoT Hub add-on (**Carrier**). |
 | **2017 – 2020** | **Senior SE @ Accolite** — Live hospital `HL7v2 → FHIR R4` mobile pipelines (**Health Wealth Safe**, **Caringly**) & Radiology integrations (**Envision**) — Winner of **Accolite's iGeek Award**. |
 | **2015 – 2017** | **Associate SE / Lead Engineer @ CES** — Built Java **QRDA 1 & 3 (93 Measures)** library achieving **Drummond ONC CEHRT Certification** (**Roji Health Intelligence**) & EDI X12 billing channels (**CareHere EMR**). |
