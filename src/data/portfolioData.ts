@@ -432,13 +432,13 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     period: 'Apr 2021 – Dec 2021',
     role: 'Technical Lead — CARDIO Device Platform',
     company: 'HCL Technologies Pvt Ltd (ERS)',
-    client: 'Biosense Webster (J&J MedTech)',
+    client: 'J&J MedTech',
     region: 'MedTech Global',
     sfx: 'PULSE!',
     accent: '#FF7A00',
     tech: ['Spring Boot / JPA', 'Angular 11', 'SonarQube', 'Salesforce', 'Falcon'],
     summary:
-      'Architected the automated license update platform for CARDIO medical devices across web, mobile, and enterprise CRMs.',
+      'Architected the automated license update platform for medical devices across web, mobile, and enterprise CRMs.',
     highlights: [
       'Owned requirements and Spring Boot / JPA backend APIs for both web and mobile apps.',
       'Built the Angular 11 frontend matching UI mockups to the pixel.',
@@ -468,12 +468,12 @@ export const TIMELINE_ERAS: TimelineEra[] = [
       'N8N',
     ],
     summary:
-      'Full end-to-end ownership integrating T-Pro’s Ambient AI Scribe with 12+ major EHRs, national health records, and 7 document networks across three countries.',
+      'Full end-to-end ownership integrating T-Pro’s Ambient AI Scribe with 20+ major EHR / PAS System, 7 document networks across EMEA and APAC.',
     highlights: [
       'Integrated multiple T-Pro products with 20+ EHR systems across globe',
-      'Connected all documents from T-Pro to several National Document systems in Ireland',
+      'Connected several records to multiple downstream system in Ireland',
       'Owned full lifecycle: hospital stakeholder discovery, architecture, AWS VPN setup, coding, and project delivery.',
-      'Automated integration revenue estimation reports using N8N workflows.',
+      'Automated several pipelines using N8N workflows.',
     ],
     achievement: 'Connecting hospitals across Ireland, UK & Australia in real time!',
   },
