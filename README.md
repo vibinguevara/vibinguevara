@@ -46,7 +46,7 @@
 
 | Year | Milestone |
 | :--- | :--- |
-| **2026** | **US ONC G10, G9 & H1B1 Certified** (May 12, 2026) — Engineered EHR certification capabilities for **Medical Office Force** with **Leidos** as testing partner. |
+| **2026** | **US ONC G10, G9 & H1B1 Certified** (May 12, 2026) — Open sourced plug and play component of G10 H1B1 EHR certification |
 | **2022 – Present** | **Integration Engineer @ T-Pro (EMEA & APAC)** — End-to-end Ambient AI Scribe integrations across 12+ EHRs in Ireland, UK & Australia|
 | **2020 – 2021** | **Technical Lead @ HCL Technologies** — Built CARDIO medical device licensing platform (**Biosense Webster**) and HAPI HL7 IoT Hub add-on (**Carrier**). |
 | **2017 – 2020** | **Senior SE @ Accolite** — Live hospital `HL7v2 → FHIR R4` mobile pipelines (**Health Wealth Safe**, **Caringly**) & Radiology integrations (**Envision**) — Winner of **Accolite's iGeek Award**. |
