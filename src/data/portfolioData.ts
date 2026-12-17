@@ -264,7 +264,6 @@ export const EHR_MULTIVERSE = [
   { name: 'iCM', region: 'Ireland' },
   { name: 'Evolve', region: 'Ireland' },
   { name: 'ARIA', region: 'Ireland' },
-  { name: 'Shared Care Record', region: 'Ireland' },
   { name: 'Healthlink', region: 'Ireland' },
   { name: 'Lorenzo', region: 'UK' },
   { name: 'RIO (Access Group)', region: 'UK' },
@@ -471,9 +470,8 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     summary:
       'Full end-to-end ownership integrating T-Pro’s Ambient AI Scribe with 12+ major EHRs, national health records, and 7 document networks across three countries.',
     highlights: [
-      'Integrated T-Pro Ambient Scribe with EPIC, Cerner, EMIS (Optum), SystmOne, Meditech, Allscripts, iPMS, ARIA, Lorenzo, IMS Maxims, TrakCare, and RIO.',
-      'Connected all T-Pro documents to Ireland’s Shared Care Record',
-      'Built clinical letter delivery into Healthlink (IE), Synertec (UK), Bingfax, Medical Objects, Send Safely, Referral Net, and STS (AU).',
+      'Integrated multiple T-Pro products with 20+ EHR systems across globe',
+      'Connected all documents from T-Pro to several National Document systems in Ireland',
       'Owned full lifecycle: hospital stakeholder discovery, architecture, AWS VPN setup, coding, and project delivery.',
       'Automated integration revenue estimation reports using N8N workflows.',
     ],

@@ -28,7 +28,7 @@ const FLAGSHIP_PROJECTS = [
     accent: '#00e5ff',
     period: '2022 – Present',
     summary:
-      'Integrated T-Pro Ambient Scribe, Digital Dictate and eCM products across 20+ EHRs and 7+ document sharing system',
+      'Integrated T-Pro Products across 20+ EHRs serving hospitals and 7+ document sharing system',
     tech: ['Mirth Connect', 'BridgeLink', 'HL7v2', 'FHIR', 'AWS (VPN/EKS/RDS/Lambda)', 'N8N'],
   },
   {
