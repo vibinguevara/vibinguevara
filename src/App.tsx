@@ -5,7 +5,10 @@ import {
   ChevronRight,
   Download,
   Layers,
+  Menu,
   Sparkles,
+  Wrench,
+  X,
 } from 'lucide-react';
 import { HL7_TICKER_MESSAGES, PROFILE } from './data/portfolioData';
 import {
@@ -21,6 +24,7 @@ import { TimeWarpChapter } from './components/TimeWarpChapter';
 import { ProjectsChapter } from './components/ProjectsChapter';
 import { SideQuestChapter } from './components/SideQuestChapter';
 import { WitnessesChapter } from './components/WitnessesChapter';
+import { Hl7InspectorChapter } from './components/Hl7InspectorChapter';
 import { BatSignalChapter } from './components/BatSignalChapter';
 import { NotFoundChapter } from './components/NotFoundChapter';
 import { MarvelIntro } from './components/MarvelIntro';
@@ -92,6 +96,7 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
   });
   const [scrollAll, setScrollAll] = useState<boolean>(false);
   const [trippyMode, setTrippyMode] = useState<boolean>(false);
+  const [menuOpen, setMenuOpen] = useState<boolean>(false);
   const [showIntro, setShowIntro] = useState<boolean>(false);
   const [sfxList, setSfxList] = useState<SfxPop[]>([]);
 
@@ -105,6 +110,16 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
       setShowIntro(true);
     }
   }, []);
+
+  // Close slide-out menu on Escape
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === 'Escape') setMenuOpen(false);
+    };
+    window.addEventListener('keydown', onKey);
+    return () => window.removeEventListener('keydown', onKey);
+  }, [menuOpen]);
 
   const activeNavIndex = NAV_ROUTES.findIndex((r) => r.key === routeKey);
 
@@ -120,6 +135,7 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
 
   const navigateRoute = useCallback((nextRoute: RouteKey) => {
     setScrollAll(false);
+    setMenuOpen(false);
     setRouteKey(nextRoute);
     if (typeof window !== 'undefined') {
       const targetPath = ROUTES_SEO[nextRoute].path;
@@ -146,7 +162,7 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
 
   // Keyboard Left/Right comic page-turner navigation in Book Mode
   useEffect(() => {
-    if (scrollAll || activeNavIndex < 0) return;
+    if (scrollAll || activeNavIndex < 0 || menuOpen) return;
     const handleKey = (ev: KeyboardEvent) => {
       if (
         ev.target instanceof HTMLInputElement ||
@@ -165,7 +181,7 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
     };
     window.addEventListener('keydown', handleKey);
     return () => window.removeEventListener('keydown', handleKey);
-  }, [scrollAll, activeNavIndex, navigateRoute]);
+  }, [scrollAll, activeNavIndex, menuOpen, navigateRoute]);
 
   const renderChapter = (key: RouteKey, isStandalonePage: boolean) => {
     switch (key) {
@@ -210,6 +226,13 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
       case 'about':
         return (
           <WitnessesChapter
+            isStandalonePage={isStandalonePage}
+            onTriggerSfx={triggerSfx}
+          />
+        );
+      case 'hl7-inspector':
+        return (
+          <Hl7InspectorChapter
             isStandalonePage={isStandalonePage}
             onTriggerSfx={triggerSfx}
           />
@@ -279,53 +302,164 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
             ))}
           </nav>
 
+          {/* Unmissable Slide-Out Hamburger Tools & Menu Trigger */}
           <div className="hud-controls">
-            <a
-              href={PROFILE.resumePdf}
-              download={PROFILE.resumeFilename}
-              className="hud-btn"
-              style={{
-                background: '#b8ff00',
-                color: '#0e0e14',
-                borderColor: '#0e0e14',
-                textDecoration: 'none',
-                boxShadow: '3px 3px 0 #ff2e7e',
-              }}
-              onClick={(e) => triggerSfx('PDF SAVED!', e)}
-              title="Download Vibin's Resume PDF"
-            >
-              <Download size={14} />
-              RESUME PDF
-            </a>
-
             <button
               type="button"
-              className="hud-btn secondary"
+              className={`hamburger-trigger ${trippyMode ? 'trippy-active' : ''}`}
+              aria-expanded={menuOpen}
+              aria-controls="comic-slide-menu"
               onClick={(e) => {
-                setScrollAll((v) => !v);
-                triggerSfx(scrollAll ? 'BOOK MODE!' : 'FULL COMIC!', e);
+                setMenuOpen((v) => !v);
+                triggerSfx(menuOpen ? 'CLOSED!' : 'TOOLS!', e);
               }}
-              title="Toggle between Page-Turner Book Mode and Full Comic Scroll"
+              title="Open Tools & Extras (HL7 Inspector, Resume PDF, Unroll All, Trippy Mode)"
             >
-              {scrollAll ? <BookOpen size={14} /> : <Layers size={14} />}
-              {scrollAll ? 'BOOK MODE' : 'UNROLL ALL'}
-            </button>
-
-            <button
-              type="button"
-              className={`hud-btn ${trippyMode ? 'trippy-active' : ''}`}
-              onClick={(e) => {
-                setTrippyMode((v) => !v);
-                triggerSfx(trippyMode ? 'NORMAL!' : 'TRIPPY OVERDRIVE!', e);
-              }}
-              title="Toggle Psychedelic Spider-Verse Overdrive"
-            >
-              <Sparkles size={14} />
-              {trippyMode ? 'TRIPPY: ON' : 'TRIPPY MODE'}
+              {menuOpen ? <X size={18} /> : <Menu size={18} />}
+              <span>TOOLS &amp; MENU</span>
+              <span className="hamburger-badge">4</span>
             </button>
           </div>
         </div>
       </header>
+
+      {/* Slide-Out Comic Hamburger Menu Drawer */}
+      {menuOpen && (
+        <div
+          className="slide-menu-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-label="Tools and Navigation Menu"
+          onClick={(e) => {
+            if (e.target === e.currentTarget) setMenuOpen(false);
+          }}
+        >
+          <aside id="comic-slide-menu" className="slide-menu-drawer">
+            <div className="slide-menu-header">
+              <div>
+                <div className="font-comic" style={{ fontSize: '1.65rem', color: '#ffe600', lineHeight: 1 }}>
+                  COMIC ACTION MENU
+                </div>
+                <div className="font-mono" style={{ fontSize: '0.7rem', color: '#00e5ff' }}>
+                  HL7® INSPECTOR • RESUME • MODES
+                </div>
+              </div>
+              <button
+                type="button"
+                className="belt-close-btn"
+                onClick={() => setMenuOpen(false)}
+                aria-label="Close menu"
+              >
+                <X size={20} />
+              </button>
+            </div>
+
+            <div className="slide-menu-body">
+              <div className="slide-menu-section-label">POWER TOOLS &amp; MODES</div>
+
+              <a
+                href="/hl7-inspector"
+                className={`slide-menu-item yellow ${routeKey === 'hl7-inspector' ? 'current' : ''}`}
+                onClick={(e) => {
+                  e.preventDefault();
+                  navigateRoute('hl7-inspector');
+                  triggerSfx('HL7® INSPECTOR!', e);
+                }}
+              >
+                <Wrench size={20} />
+                <div>
+                  <div className="slide-menu-item-title">HL7® INSPECTOR</div>
+                  <div className="slide-menu-item-sub">
+                    Browser-local HL7v2 parser, PHI masker &amp; FHIR® preview
+                  </div>
+                </div>
+              </a>
+
+              <a
+                href={PROFILE.resumePdf}
+                download={PROFILE.resumeFilename}
+                className="slide-menu-item lime"
+                onClick={(e) => {
+                  triggerSfx('PDF SAVED!', e);
+                  setMenuOpen(false);
+                }}
+              >
+                <Download size={20} />
+                <div>
+                  <div className="slide-menu-item-title">RESUME PDF</div>
+                  <div className="slide-menu-item-sub">
+                    Download Vibin&apos;s full resume (.pdf)
+                  </div>
+                </div>
+              </a>
+
+              <button
+                type="button"
+                className="slide-menu-item cyan"
+                onClick={(e) => {
+                  setScrollAll((v) => !v);
+                  triggerSfx(scrollAll ? 'BOOK MODE!' : 'FULL COMIC!', e);
+                  setMenuOpen(false);
+                }}
+              >
+                {scrollAll ? <BookOpen size={20} /> : <Layers size={20} />}
+                <div>
+                  <div className="slide-menu-item-title">
+                    {scrollAll ? 'SWITCH TO BOOK MODE' : 'UNROLL ALL CHAPTERS'}
+                  </div>
+                  <div className="slide-menu-item-sub">
+                    {scrollAll
+                      ? 'Flip one comic page at a time'
+                      : 'View every chapter in one continuous scroll'}
+                  </div>
+                </div>
+              </button>
+
+              <button
+                type="button"
+                className={`slide-menu-item magenta ${trippyMode ? 'trippy-active' : ''}`}
+                onClick={(e) => {
+                  setTrippyMode((v) => !v);
+                  triggerSfx(trippyMode ? 'NORMAL!' : 'TRIPPY OVERDRIVE!', e);
+                  setMenuOpen(false);
+                }}
+              >
+                <Sparkles size={20} />
+                <div>
+                  <div className="slide-menu-item-title">
+                    {trippyMode ? 'TRIPPY MODE: ON (TURN OFF)' : 'ACTIVATE TRIPPY MODE'}
+                  </div>
+                  <div className="slide-menu-item-sub">
+                    Neon smoke, leaves, bubbles &amp; shaking comic fonts
+                  </div>
+                </div>
+              </button>
+
+              {/* Mobile-Friendly Full Chapter Directory */}
+              <div className="slide-menu-section-label" style={{ marginTop: 14 }}>
+                JUMP TO CHAPTER
+              </div>
+              <div className="slide-menu-chapters">
+                {NAV_ROUTES.map((item) => (
+                  <a
+                    key={item.key}
+                    href={item.path}
+                    className={`slide-chapter-link ${!scrollAll && routeKey === item.key ? 'active' : ''}`}
+                    onClick={(e) => {
+                      e.preventDefault();
+                      navigateRoute(item.key);
+                      triggerSfx('FLIP!', e);
+                    }}
+                  >
+                    <span>{item.chapterCode}</span>
+                    <strong>{item.navLabel}</strong>
+                  </a>
+                ))}
+              </div>
+            </div>
+          </aside>
+        </div>
+      )}
 
       {/* Live HL7 / FHIR Signal Ticker */}
       <div className="hl7-ticker-wrap" aria-hidden="true">
@@ -361,7 +495,7 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
               VIBINCHANDAR VENKATASUBRAMANIAN (A.K.A. VIBIN GUEVARA)
             </div>
             <div className="font-mono" style={{ fontSize: '0.74rem', color: '#c8d0ff', marginTop: 4 }}>
-              Healthcare Interoperability Architect (HL7v2 • FHIR • CCDA • Mirth • AWS) • Bengaluru, India
+              Healthcare Interoperability Architect (HL7®v2 • FHIR® • CCDA • Mirth • AWS) • Bengaluru, India
             </div>
           </div>
 
@@ -379,13 +513,56 @@ export const App: React.FC<AppProps> = ({ initialRoute }) => {
                 {item.navLabel}
               </a>
             ))}
+            <a
+              href="/hl7-inspector"
+              onClick={(e) => {
+                e.preventDefault();
+                navigateRoute('hl7-inspector');
+                triggerSfx('HL7® INSPECTOR!', e);
+              }}
+            >
+              HL7® INSPECTOR
+            </a>
             <a href="/sitemap.xml">SITEMAP</a>
             <a href={PROFILE.resumePdf} download={PROFILE.resumeFilename}>
               RESUME PDF
             </a>
           </nav>
         </div>
+
+        {/* Official HL7 / FHIR Trademark Attribution & Temple Tracker TM Notice */}
+        <div className="footer-trademark">
+          HL7® and FHIR® are registered trademarks of Health Level Seven International,
+          registered with the United States Patent and Trademark Office. Use of these
+          trademarks does not constitute endorsement by HL7. Temple Tracker
+          <span className="tm-circle" aria-label="trademark">
+            TM
+          </span>{' '}
+          is a trademark of Vibinchandar Venkatasubramanian (trademark application under review).
+        </div>
       </footer>
+
+      {/* Floating WhatsApp Direct Chat Corner Icon */}
+      <a
+        href={PROFILE.whatsappUrl}
+        target="_blank"
+        rel="noreferrer"
+        className="whatsapp-fab"
+        aria-label="Chat with Vibin on WhatsApp"
+        title="Chat with Vibin on WhatsApp"
+        onClick={(e) => triggerSfx('WHATSAPP!', e)}
+      >
+        <svg
+          viewBox="0 0 32 32"
+          width="26"
+          height="26"
+          fill="currentColor"
+          aria-hidden="true"
+        >
+          <path d="M16.01 3.2C8.94 3.2 3.2 8.94 3.2 16c0 2.26.6 4.46 1.74 6.4L3.1 28.9l6.67-1.75A12.74 12.74 0 0 0 16.01 28.8c7.07 0 12.8-5.74 12.8-12.8 0-7.06-5.73-12.8-12.8-12.8zm0 23.38c-2.06 0-4.08-.56-5.84-1.61l-.42-.25-3.96 1.04 1.06-3.86-.27-.44a10.56 10.56 0 0 1-1.62-5.46c0-5.84 4.75-10.58 10.6-10.58 5.83 0 10.58 4.74 10.58 10.58 0 5.84-4.75 10.58-10.6 10.58zm5.8-7.92c-.32-.16-1.88-.93-2.17-1.03-.29-.11-.5-.16-.71.16-.21.32-.82 1.03-1.01 1.24-.18.21-.37.24-.69.08-.32-.16-1.35-.5-2.57-1.59-.95-.85-1.59-1.9-1.78-2.22-.18-.32-.02-.49.14-.65.14-.14.32-.37.48-.56.16-.18.21-.32.32-.53.1-.21.05-.4-.03-.56-.08-.16-.71-1.72-.98-2.36-.26-.62-.52-.54-.71-.55h-.61c-.21 0-.56.08-.85.4-.29.32-1.12 1.09-1.12 2.66 0 1.56 1.14 3.07 1.3 3.29.16.21 2.25 3.43 5.45 4.81.76.33 1.35.52 1.81.67.76.24 1.46.21 2.01.13.61-.09 1.88-.77 2.15-1.51.26-.74.26-1.38.18-1.51-.08-.13-.29-.21-.61-.37z" />
+        </svg>
+        <span className="whatsapp-fab-label">CHAT</span>
+      </a>
 
       {/* Bottom Floating Page-Turner Dock (Book Mode) */}
       {!scrollAll && activeNavIndex >= 0 && (

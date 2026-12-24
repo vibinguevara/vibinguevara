@@ -223,7 +223,11 @@ export const BatSignalChapter: React.FC<BatSignalChapterProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="font-comic" style={{ fontSize: '1.55rem' }}>
-              Temple Tracker (.info)
+              Temple Tracker
+              <span className="tm-circle" aria-label="trademark">
+                TM
+              </span>{' '}
+              (.info)
             </span>
             <Globe size={17} />
           </div>
@@ -242,7 +246,11 @@ export const BatSignalChapter: React.FC<BatSignalChapterProps> = ({
         >
           <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
             <span className="font-comic" style={{ fontSize: '1.55rem' }}>
-              Temple Tracker (.com)
+              Temple Tracker
+              <span className="tm-circle" aria-label="trademark">
+                TM
+              </span>{' '}
+              (.com)
             </span>
             <Globe size={17} />
           </div>

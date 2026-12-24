@@ -12,7 +12,7 @@ const FLAGSHIP_PROJECTS = [
   {
     id: 'medical-office-force',
     tag: 'US ONC CERTIFICATION • 2026',
-    title: 'Created Open Source FHIR R4 G10, G9 & H1B1 Certification Repository',
+    title: 'Created Open Source FHIR® R4 G10, G9 & H1B1 Certification Repository',
     sfx: 'CERTIFIED!',
     accent: '#ffe600',
     period: 'Certified May 12, 2026',
@@ -29,7 +29,7 @@ const FLAGSHIP_PROJECTS = [
     period: '2022 – Present',
     summary:
       'Integrated T-Pro Products across 20+ EHRs serving hospitals and 7+ document sharing system',
-    tech: ['Mirth Connect', 'BridgeLink', 'HL7v2', 'FHIR', 'AWS (VPN/EKS/RDS/Lambda)', 'N8N'],
+    tech: ['Mirth Connect', 'BridgeLink', 'HL7®v2', 'FHIR', 'AWS (VPN/EKS/RDS/Lambda)', 'N8N'],
   },
   {
     id: 'drummond-qrda',
@@ -152,11 +152,20 @@ export const ProjectsChapter: React.FC<ProjectsChapterProps> = ({
             </span>
           </div>
           <h2 className="font-comic" style={{ fontSize: '2.1rem', margin: '0 0 8px', lineHeight: 1 }}>
-            TEMPLE TRACKER 
+            TEMPLE TRACKER
+            <span className="tm-circle" aria-label="trademark">
+              TM
+            </span>
           </h2>
           <p style={{ margin: 0, fontSize: '0.98rem', lineHeight: 1.55 }}>
             While Healthcare Interoperability is my bread and butter, I also founded{' '}
-            <strong>Temple Tracker</strong> (<code>templetracker.info</code> &amp;{' '}
+            <strong>
+              Temple Tracker
+              <span className="tm-circle" aria-label="trademark">
+                TM
+              </span>
+            </strong>{' '}
+            (<code>templetracker.info</code> &amp;{' '}
             <code>templetracker.com</code>). Read the full case study — plus the funny
             story of why temples are easier to integrate than hospital EHRs!
           </p>

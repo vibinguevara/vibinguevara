@@ -5,6 +5,7 @@ export type RouteKey =
   | 'experience'
   | 'projects'
   | 'temple-tracker'
+  | 'hl7-inspector'
   | 'contact'
   | 'not-found';
 
@@ -131,11 +132,26 @@ export const ROUTES_SEO: Record<RouteKey, RouteSeo> = {
     keywords:
       'About Vibinchandar Venkatasubramanian, Vibin Guevara Reviews, LinkedIn Recommendations, Healthcare Integration Architect India',
   },
+  'hl7-inspector': {
+    key: 'hl7-inspector',
+    path: '/hl7-inspector',
+    navLabel: 'HL7® INSPECTOR',
+    chapterCode: '06',
+    title: 'HL7® Inspector — Free Browser-Local HL7v2 Parser & FHIR® R4 Previewer | Vibin Guevara',
+    description:
+      '100% browser-local, zero-storage HL7v2 message inspector by Vibinchandar Venkatasubramanian (Vibin Guevara). Decode segments, repetition separators (~), mask PHI in memory, and preview FHIR R4 JSON.',
+    canonical: `${SITE_URL}/hl7-inspector`,
+    robots: 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1',
+    ogType: 'website',
+    ogImage: OG_IMAGE_URL,
+    keywords:
+      'HL7 Inspector, HL7v2 Parser Online, Browser Local HL7 Decoder, HL7 Repetition Separator, FHIR R4 Preview, PHI De-identifier, Mirth Connect Tool',
+  },
   contact: {
     key: 'contact',
     path: '/contact',
     navLabel: 'CONTACT',
-    chapterCode: '06',
+    chapterCode: '07',
     title:
       'Contact Vibinchandar Venkatasubramanian (Vibin Guevara) | Healthcare Interop Consulting',
     description:
@@ -186,6 +202,8 @@ export function resolveRouteKey(pathname: string): RouteKey {
       return 'projects';
     case '/projects/temple-tracker':
       return 'temple-tracker';
+    case '/hl7-inspector':
+      return 'hl7-inspector';
     case '/about':
       return 'about';
     case '/contact':
@@ -350,6 +368,18 @@ export function buildJsonLd(routeKey: RouteKey): Record<string, unknown> {
     graph.push(templeTrackerNode, oncCertWorkNode, qrdaLibraryNode);
   } else if (routeKey === 'temple-tracker') {
     graph.push(templeTrackerNode);
+  } else if (routeKey === 'hl7-inspector') {
+    graph.push({
+      '@type': 'SoftwareApplication',
+      '@id': `${SITE_URL}/hl7-inspector#software`,
+      name: 'Vibin’s HL7 Inspector',
+      applicationCategory: 'DeveloperApplication',
+      operatingSystem: 'Web (100% Browser-Local)',
+      url: `${SITE_URL}/hl7-inspector`,
+      description:
+        'Zero-storage, client-only HL7v2 message parser with repetition separator breakdown, one-click PHI masking, HL7 ACK generator, and FHIR R4 preview.',
+      author: { '@id': `${SITE_URL}/#person` },
+    });
   }
   if (breadcrumbs) {
     graph.push(breadcrumbs);

@@ -48,7 +48,7 @@ export const CoverChapter: React.FC<CoverChapterProps> = ({
               <span className="narrator-box">
                 INTEROP COMICS • ISSUE #10+ • EST. 2015
               </span>
-              <span className="sfx-burst">HL7 + FHIR!</span>
+              <span className="sfx-burst">HL7® + FHIR®!</span>
             </div>
 
             <h1

@@ -55,6 +55,10 @@ const routeOutputs = [
     outFile: path.join(distDir, 'projects', 'temple-tracker', 'index.html'),
   },
   { key: 'about', outFile: path.join(distDir, 'about', 'index.html') },
+  {
+    key: 'hl7-inspector',
+    outFile: path.join(distDir, 'hl7-inspector', 'index.html'),
+  },
   { key: 'contact', outFile: path.join(distDir, 'contact', 'index.html') },
   { key: 'not-found', outFile: path.join(distDir, '404.html') },
 ];
