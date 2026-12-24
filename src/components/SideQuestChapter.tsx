@@ -24,6 +24,9 @@ export const SideQuestChapter: React.FC<SideQuestChapterProps> = ({
           </span>
           <HeadingTag className="chapter-title">
             TEMPLE TRACKER
+            <span className="tm-circle" aria-label="trademark">
+              TM
+            </span>
           </HeadingTag>
         </div>
         <span className="sfx-burst" style={{ background: '#ff7a00' }}>
@@ -59,11 +62,20 @@ export const SideQuestChapter: React.FC<SideQuestChapterProps> = ({
               style={{ fontSize: '2.25rem', margin: '0 0 10px', lineHeight: 1 }}
             >
               TEMPLE TRACKER
+              <span className="tm-circle" aria-label="trademark">
+                TM
+              </span>
             </h2>
 
             <p style={{ margin: 0, fontSize: '1.02rem', lineHeight: 1.6 }}>
-              Outside of wiring up hospital EHRs and real-time FHIR pipes, I founded{' '}
-              <strong>Temple Tracker</strong> is a dedicated discovery &amp; heritage
+              Outside of wiring up hospital EHRs and real-time FHIR® pipes, I founded{' '}
+              <strong>
+                Temple Tracker
+                <span className="tm-circle" aria-label="trademark">
+                  TM
+                </span>
+              </strong>{' '}
+              — a dedicated discovery &amp; heritage
               platform built to help travelers, researchers, and devotees explore
               ancient temples, their architecture, history, and visit details without
               hunting across scattered blogs and broken links.
@@ -98,7 +110,7 @@ export const SideQuestChapter: React.FC<SideQuestChapterProps> = ({
                   fontSize: '0.82rem',
                 }}
               >
-                HL7 NAK — Invalid Segment PID-3
+                HL7® NAK — Invalid Segment PID-3
               </code>
               … though syncing accurate darshan timings across centuries-old shrines
               still requires <em>divine interoperability</em>!

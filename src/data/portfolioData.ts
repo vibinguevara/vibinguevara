@@ -42,18 +42,20 @@ export const PROFILE = {
   fullName: 'Vibinchandar Venkatasubramanian',
   alias: 'Vibin Guevara',
   role: 'Healthcare Interoperability & Integration Architect',
-  subtitle: 'HL7v2 • FHIR • CCDA • Mirth Connect • AWS • US EHR Certification',
+  subtitle: 'HL7®v2 • FHIR® • CCDA • Mirth Connect • AWS • US EHR Certification',
   location: 'Bengaluru, Karnataka, India',
   experienceYears: '10+ Years',
   email: 'vibinces@gmail.com',
   phone: '+91 8526363508',
   phoneRaw: '8526363508',
+  whatsappUrl:
+    'https://wa.me/918526363508?text=Hi%20Vibin!%20I%20just%20visited%20your%20portfolio%20at%20vibinguevara.com',
   website: 'https://www.vibinchander.com',
   avatar: '/avatars/vibin.png',
   resumePdf: '/Vibinchandar_Venkatasubramanian_Resume.pdf',
   resumeFilename: 'Vibinchandar_Venkatasubramanian_Resume.pdf',
   statement:
-    'Astute and zealous software engineer with 10+ years of experience untangling gnarly healthcare interoperability puzzles across Ireland, the UK, Australia, and the US by turning legacy HL7v2 pipes, FHIR bundles, and stubborn hospital EHRs into seamless real-time structured clinical data.',
+    'Astute and zealous software engineer with 10+ years of experience untangling gnarly healthcare interoperability puzzles across Ireland, the UK, Australia, and the US by turning legacy HL7®v2 pipes, FHIR® bundles, and stubborn hospital EHRs into seamless real-time structured clinical data.',
   socials: [
     {
       label: 'LinkedIn',
@@ -192,7 +194,7 @@ export const SKILL_PILLARS: SkillPillar[] = [
   {
     id: 'protocols',
     badge: 'BREAD & BUTTER',
-    title: 'HL7v2.x, FHIR & CCDA',
+    title: 'HL7®v2.x, FHIR® & CCDA',
     sfx: 'FHIR-BALL!',
     color: '#FFE600',
     highlight: true,
@@ -266,7 +268,6 @@ export const EHR_MULTIVERSE = [
   { name: 'ARIA', region: 'Ireland' },
   { name: 'Healthlink', region: 'Ireland' },
   { name: 'Lorenzo', region: 'UK' },
-  { name: 'RIO (Access Group)', region: 'UK' },
   { name: 'Synertec', region: 'UK' },
   { name: 'EMIS (Optum)', region: 'UK' },
   { name: 'SystmOne', region: 'UK' },
@@ -460,7 +461,7 @@ export const TIMELINE_ERAS: TimelineEra[] = [
     tech: [
       'Mirth',
       'BridgeLink',
-      'HL7v2 / FHIR (DSTU2-R4)',
+      'HL7®v2 / FHIR® (DSTU2-R4)',
       'AWS (RDS, VPN, EKS, EC2, Lambda)',
       'Spring Boot',
       'Angular',

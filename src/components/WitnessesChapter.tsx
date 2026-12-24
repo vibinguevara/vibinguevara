@@ -105,8 +105,8 @@ export const WitnessesChapter: React.FC<WitnessesChapterProps> = ({
             based in <strong>{PROFILE.location}</strong> and an alumnus of{' '}
             <strong>Saranathan College of Engineering</strong>. Since 2015, I have designed,
             coded, and certified real-time clinical integrations across Ireland, the UK,
-            Australia, and the United States with several integration engines &amp; HL7v2 pipes to
-            ONC-certified G10 FHIR servers, CCDA/QRDA data formats. Below are {RECOMMENDATIONS.length} verified LinkedIn recommendations
+            Australia, and the United States with several integration engines &amp; HL7®v2 pipes to
+            ONC-certified G10 FHIR® servers, CCDA/QRDA data formats. Below are {RECOMMENDATIONS.length} verified LinkedIn recommendations
             from the managers, CTOs, teammates, and clients I&apos;ve built with.
           </p>
         </div>
